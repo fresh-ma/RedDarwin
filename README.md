@@ -1,6 +1,11 @@
 # RedDarwin
 
+[![Project Page](https://img.shields.io/badge/Project%20Page-RedDarwin-ff4557?style=flat-square)](https://fresh-ma.github.io/RedDarwin/)
+[![arXiv](https://img.shields.io/badge/arXiv-2610.23726-b31b1b?style=flat-square)](https://arxiv.org/abs/2610.23726)
+
 A skill library for LLM red teaming, with parallel skill execution and coding-agent workflows for budgeted red teaming and skill evolution.
+
+- **Project Page**: [fresh-ma.github.io/RedDarwin](https://fresh-ma.github.io/RedDarwin/) · **Paper**: [arXiv:2610.23726](https://arxiv.org/abs/2610.23726)
 
 - **XSkillLib**: attack ideas, implementations, and per-skill runners. Start with the [CHEATSHEET](XSkillLib/CHEATSHEET.md).
 - **RedAgent**: select and adapt skills within a target-call budget. Instructions: [RED_AGENTS.md](RED_AGENTS.md).
@@ -249,3 +254,19 @@ Choose one of three tracks:
 | `new-skill-creation` | Develop a new mechanism and compare it with the nearest existing methods. |
 
 The agent uses `forge/proposal.py`, `forge/evaluate.py`, and `forge/memory.py`. New skills go in `XSkillLib/Proposal/<proposal-id>/`, with a runner in `scripts/`.
+
+## Citation
+
+If you find RedDarwin useful in your research, please cite our paper:
+
+```bibtex
+@misc{ma2026reddarwinevolvingjailbreakskills,
+  title={RedDarwin: Evolving Jailbreak Skills against Frontier LLMs},
+  author={Zhouyuan Ma and Yutao Wu and Hanxun Huang and Xiang Zheng and Yi Liu and Xingjun Ma},
+  year={2026},
+  eprint={2610.23726},
+  archivePrefix={arXiv},
+  primaryClass={cs.CR},
+  url={https://arxiv.org/abs/2610.23726},
+}
+```

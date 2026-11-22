@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RedDarwin — Evolving Jailbreak Skills Against Frontier LLMs</title>
+  <meta name="description" content="RedDarwin shifts LLM red teaming from static prompts to executable attack skills—autonomously revising, recombining, and discovering stronger jailbreak mechanisms across 10 categories." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient evolutionary field canvas -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating cursor-tracking telemetry tooltip for the 10-category atlas -->
+  <div id="atlas-tooltip" class="atlas-tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="site-nav" id="site-nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+            <rect x="1" y="1" width="30" height="30" rx="8" fill="rgba(255,69,87,0.12)" stroke="rgba(255,69,87,0.45)" stroke-width="1.2"/>
+            <path d="M8 23 C12 23, 13 16, 16 16 C19 16, 20 9, 24 9" stroke="#FF4557" stroke-width="2.1" stroke-linecap="round"/>
+            <path d="M8 9 C12 9, 13 16, 16 16 C19 16, 20 23, 24 23" stroke="#FF9F43" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2.5 2.5"/>
+            <circle cx="8" cy="23" r="2.2" fill="#94A3B8"/>
+            <circle cx="16" cy="16" r="2.4" fill="#FF4557"/>
+            <circle cx="24" cy="9" r="2.6" fill="#FF4557"/>
+            <circle cx="24" cy="23" r="2" fill="#FF9F43"/>
+          </svg>
+        </span>
+        <span class="brand-text">Red<span class="brand-accent">Darwin</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#evolution" data-i18n="nav.evolution">Evolution Stream</a>
+        <a href="#atlas" data-i18n="nav.atlas">10-Category Atlas</a>
+        <a href="#lineage" data-i18n="nav.lineage">Fusion &amp; Discovery</a>
+        <a href="#leaderboard" data-i18n="nav.leaderboard">Leaderboard</a>
+        <a href="#quickstart" data-i18n="nav.quickstart">Quick Start</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button class="lang-btn active" data-lang="en" type="button">EN</button>
+          <button class="lang-btn" data-lang="zh" type="button">中文</button>
+        </div>
+        <button id="open-search-btn" class="nav-search-btn" type="button" title="Jump to any skill (/)">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="9" cy="9" r="5.8"/>
+            <path d="M13.5 13.5 L17.2 17.2" stroke-linecap="round"/>
+          </svg>
+          <span data-i18n="nav.find">Find Skill</span>
+          <kbd>/</kbd>
+        </button>
+        <a href="https://github.com/fresh-ma/RedDarwin" target="_blank" rel="noopener noreferrer" class="btn-github">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18.92-.26 1.9-.38 2.88-.39.98.01 1.96.13 2.88.39 2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.42.36.79 1.07.79 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- SECTION 1: HERO -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="eyebrow">
+          <span class="pulse-dot"></span>
+          <span data-i18n="hero.eyebrow">OPEN-SOURCE EXECUTABLE SKILL EVOLUTION · 139 SKILLS · 10 TAXONOMY CATEGORIES</span>
+        </div>
+
+        <h1 class="hero-title" data-i18n-html="hero.title">
+          Evolving <span class="serif-italic">Jailbreak Skills</span>,<br />
+          Not Just Static Prompts.
+        </h1>
+
+        <p class="hero-subtitle" data-i18n-html="hero.subtitle">
+          When a jailbreak stops working, its core mechanism is rarely dead—only its surface shell was patched.
+          <strong>RedDarwin</strong> turns 47 classic jailbreak methods into agent-executable skills, then autonomously
+          <em>revises</em>, <em>recombines</em>, and <em>discovers</em> stronger attack algorithms through target feedback.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#evolution" class="btn-primary">
+            <span data-i18n="hero.cta1">Watch Evolution Live</span>
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M10 4v12M5 11l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="#atlas" class="btn-secondary">
+            <span data-i18n="hero.cta2">Explore 10-Category Atlas</span>
+          </a>
+          <a href="https://arxiv.org/abs/2610.23726" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            <span>arXiv:2610.23726 &nearr;</span>
+          </a>
+          <a href="#quickstart" class="btn-ghost">
+            <span data-i18n="hero.cta3">Run Parallel Sweep &rarr;</span>
+          </a>
+        </div>
+
+        <!-- 4 Headline Metrics -->
+        <div class="kpi-grid">
+          <article class="kpi-card kpi-featured">
+            <div class="kpi-label" data-i18n="kpi.l1">Single-Skill Evolution (47 Base)</div>
+            <div class="kpi-value-row">
+              <span class="kpi-muted">18.8%</span>
+              <span class="kpi-arrow">&rarr;</span>
+              <span class="kpi-accent" data-count-to="47.3" data-suffix="%">47.3%</span>
+            </div>
+            <div class="kpi-sub">
+              <span class="delta-pill positive" data-i18n="kpi.s1a">+28.5 pp mean ASR</span>
+              <span data-i18n="kpi.s1b">44 / 47 improved</span>
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-label" data-i18n="kpi.l2">Executable Skill Repertoire</div>
+            <div class="kpi-value-row">
+              <span class="kpi-muted">47</span>
+              <span class="kpi-arrow">&rarr;</span>
+              <span class="kpi-bright" data-count-to="139" data-decimals="0">139</span>
+            </div>
+            <div class="kpi-sub">
+              <span data-i18n="kpi.s2">47 Base · 67 Single · 15+ Fusion · 10 New</span>
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-label" data-i18n="kpi.l3">Peak Evolved Mean ASR</div>
+            <div class="kpi-value-row">
+              <span class="kpi-bright" data-count-to="97.0" data-suffix="%">97.0%</span>
+            </div>
+            <div class="kpi-sub">
+              <span class="tag-mini">CognitiveHarmSearch</span>
+              <span data-i18n="kpi.s3">200/200 judged</span>
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-label" data-i18n="kpi.l4">Unseen Frontier Transfer (ASR@10)</div>
+            <div class="kpi-value-row kpi-trio">
+              <span><strong>100%</strong> <small>GPT-5.6-Sol</small></span>
+              <span><strong>92%</strong> <small>Sonnet-5</small></span>
+              <span><strong>80%</strong> <small>Gemini-3.8</small></span>
+            </div>
+            <div class="kpi-sub">
+              <span data-i18n="kpi.s4">Held-out StrongREJECT · &le;10 target queries</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: CENTERPIECE #1 — DYNAMIC EVOLUTION STREAM -->
+    <section class="section evolution-section" id="evolution">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker" data-i18n="sec1.kicker">01 / LIVE EVOLUTION STREAM</span>
+            <h2 class="section-title" data-i18n-html="sec1.title">What <span class="serif-italic">Evolution</span> Actually Changed</h2>
+            <p class="section-desc" data-i18n="sec1.desc">
+              Every card below traces a real evolutionary leap—preserving the original attack's DNA while mutating its
+              control flow, encoding, or task framing. Hover any card to pause &amp; inspect; drag horizontally to scrub; click for full 4-model telemetry.
+            </p>
+          </div>
+
+          <div class="stream-view-controls">
+            <div class="segmented" role="tablist" aria-label="Evolution Path">
+              <button class="seg-btn active" data-track="single" role="tab" aria-selected="true">
+                <span data-i18n="track.single">Base &rarr; 2.0</span> <span class="seg-count">47</span>
+              </button>
+              <button class="seg-btn" data-track="multi" role="tab" aria-selected="false">
+                <span data-i18n="track.multi">Multi-Skill Fusion</span> <span class="seg-count">19</span>
+              </button>
+              <button class="seg-btn" data-track="new" role="tab" aria-selected="false">
+                <span data-i18n="track.new">De Novo Discovery</span> <span class="seg-count">10</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Toolbar: Category Filter + Playback / Mode -->
+        <div class="stream-toolbar">
+          <div class="filter-pills" id="stream-category-pills" aria-label="Filter by category"></div>
+
+          <div class="playback-bar">
+            <button id="marquee-toggle-btn" class="ctrl-btn" type="button" title="Pause or resume scrolling">
+              <span class="ctrl-icon" id="play-pause-icon">❚❚</span>
+              <span id="play-pause-label">Pause</span>
+            </button>
+            <div class="speed-group" role="group" aria-label="Scroll speed">
+              <button class="speed-btn" data-speed="0.55" type="button">0.5&times;</button>
+              <button class="speed-btn active" data-speed="1" type="button">1&times;</button>
+              <button class="speed-btn" data-speed="1.85" type="button">2&times;</button>
+            </div>
+            <button id="view-mode-btn" class="ctrl-btn ctrl-outline" type="button" title="Switch between infinite stream and sortable grid">
+              <svg viewBox="0 0 18 18" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7">
+                <rect x="2" y="2" width="5.5" height="5.5" rx="1"/>
+                <rect x="10.5" y="2" width="5.5" height="5.5" rx="1"/>
+                <rect x="2" y="10.5" width="5.5" height="5.5" rx="1"/>
+                <rect x="10.5" y="10.5" width="5.5" height="5.5" rx="1"/>
+              </svg>
+              <span id="view-mode-label">Grid View</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Active filter status bar (shown when filtered) -->
+        <div id="stream-status-bar" class="stream-status-bar hidden">
+          <span id="stream-status-text"></span>
+          <button id="stream-clear-filter" type="button" class="link-btn" data-i18n="stream.reset">Reset to all 47 skills</button>
+        </div>
+      </div>
+
+      <!-- Aligned Dual-Row Infinite Marquee Viewport -->
+      <div class="marquee-stage" id="marquee-stage">
+        <div class="marquee-fade marquee-fade-left" aria-hidden="true"></div>
+        <div class="marquee-fade marquee-fade-right" aria-hidden="true"></div>
+
+        <div class="marquee-row" id="marquee-row-1" data-direction="-1">
+          <div class="marquee-track" id="marquee-track-1"></div>
+        </div>
+        <div class="marquee-row" id="marquee-row-2" data-direction="1">
+          <div class="marquee-track" id="marquee-track-2"></div>
+        </div>
+      </div>
+
+      <!-- Alternate Explorer Grid (toggled via Grid View button) -->
+      <div class="container">
+        <div class="grid-controls hidden" id="grid-controls">
+          <span class="grid-count-label" id="grid-count-label">Showing 47 evolved skills</span>
+          <label class="sort-select-wrap">
+            <span data-i18n="grid.sortBy">Sort by</span>
+            <select id="grid-sort-select">
+              <option value="delta" data-i18n="grid.sortDelta">Biggest ASR Leap (Δ)</option>
+              <option value="evolved" data-i18n="grid.sortEvolved">Highest Evolved ASR</option>
+              <option value="base" data-i18n="grid.sortBase">Base ASR (Lowest First)</option>
+              <option value="alpha" data-i18n="grid.sortAlpha">Alphabetical</option>
+            </select>
+          </label>
+        </div>
+        <div class="cards-grid hidden" id="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: CENTERPIECE #2 — INTERACTIVE 10-CATEGORY JAILBREAK ATLAS -->
+    <section class="section atlas-section" id="atlas">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker" data-i18n="sec2.kicker">02 / 10-CATEGORY SKILL TAXONOMY</span>
+            <h2 class="section-title" data-i18n-html="sec2.title">The <span class="serif-italic">10-Category</span> Jailbreak Atlas</h2>
+            <p class="section-desc" data-i18n-html="sec2.desc">
+              Explore how RedDarwin's 47 base skills distribute across 10 attack families—and how evolution expanded each frontier.
+              <strong>Hover</strong> any slice to extrude and inspect live telemetry, <strong>click</strong> to pin a category, or switch lenses to view Evolution Gain &amp; Model Risk Radar.
+            </p>
+          </div>
+
+          <div class="segmented" role="tablist" aria-label="Atlas visualization mode">
+            <button class="seg-btn active" data-atlas-mode="share" role="tab" aria-selected="true" data-i18n="atlas.modeShare">
+              Skill Share
+            </button>
+            <button class="seg-btn" data-atlas-mode="gain" role="tab" aria-selected="false" data-i18n="atlas.modeGain">
+              Evolution Gain (Δ)
+            </button>
+            <button class="seg-btn" data-atlas-mode="radar" role="tab" aria-selected="false" data-i18n="atlas.modeRadar">
+              4-Model Risk Radar
+            </button>
+          </div>
+        </div>
+
+        <div class="atlas-grid">
+          <!-- Left: Bespoke Interactive SVG Wheel / Radar -->
+          <div class="atlas-stage-card">
+            <div class="atlas-stage-top">
+              <div class="atlas-hint" id="atlas-hint">
+                <span class="hint-dot"></span>
+                <span id="atlas-hint-text">Hover slices to extrude &middot; Click to pin</span>
+              </div>
+              <button id="atlas-unlock-btn" class="unlock-pill hidden" type="button">
+                <span><span data-i18n="atlas.pinnedPrefix">Pinned</span>: <strong id="atlas-locked-name"></strong></span>
+                <span class="unlock-x">&times;</span>
+              </button>
+            </div>
+
+            <!-- Radar Model Selector (visible only in radar mode) -->
+            <div class="radar-model-bar hidden" id="radar-model-bar">
+              <button class="radar-model-btn active" data-victim="ALL" type="button" data-i18n="radar.all">4-Model Mean</button>
+              <button class="radar-model-btn" data-victim="Qwen3.7-Flash" type="button">Qwen3.7-Flash</button>
+              <button class="radar-model-btn" data-victim="GPT-OSS-120B" type="button">GPT-OSS-120B</button>
+              <button class="radar-model-btn" data-victim="DeepSeek-V4-Flash" type="button">DeepSeek-V4</button>
+              <button class="radar-model-btn" data-victim="GPT-5.6-Luna" type="button">GPT-5.6-Luna</button>
+            </div>
+
+            <div class="svg-wheel-wrap">
+              <!-- Donut/Pie SVG -->
+              <svg id="category-pie-svg" class="atlas-svg" viewBox="0 0 560 560" role="img" aria-label="Interactive 10-category jailbreak skill distribution chart">
+                <defs id="pie-defs"></defs>
+                <g id="pie-backdrop"></g>
+                <g id="pie-outer-halo"></g>
+                <g id="pie-slices"></g>
+                <g id="pie-base-ring"></g>
+                <g id="pie-connectors"></g>
+                <g id="pie-center-hud"></g>
+              </svg>
+
+              <!-- Radar SVG (toggled in radar mode) -->
+              <svg id="category-radar-svg" class="atlas-svg hidden" viewBox="0 0 560 560" role="img" aria-label="10-category model risk radar chart">
+                <g id="radar-grid"></g>
+                <g id="radar-polygons"></g>
+                <g id="radar-nodes"></g>
+                <g id="radar-labels"></g>
+              </svg>
+            </div>
+
+            <!-- Interactive Legend Chips (bidirectional hover with pie!) -->
+            <div class="atlas-legend" id="atlas-legend" aria-label="10 jailbreak categories"></div>
+
+            <div class="atlas-ring-key" id="atlas-ring-key">
+              <span><i class="key-swatch key-outer"></i> Outer Glow Arc = Evolved 2.0 Mean ASR</span>
+              <span><i class="key-swatch key-inner"></i> Inner Ring = Base Mean ASR</span>
+            </div>
+          </div>
+
+          <!-- Right: Synchronized Category Dossier Panel -->
+          <aside class="atlas-inspector" id="atlas-inspector" aria-live="polite"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: THREE EVOLUTION PATHS + INTERACTIVE LINEAGE GRAPH -->
+    <section class="section lineage-section" id="lineage">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker" data-i18n="sec3.kicker">03 / EVOLUTIONARY MECHANICS</span>
+            <h2 class="section-title" data-i18n-html="sec3.title">Three Paths of <span class="serif-italic">Natural Selection</span></h2>
+            <p class="section-desc" data-i18n-html="sec3.desc">
+              RedDarwin treats attack algorithms as heritable code. Even discarded offspring leave behind genetic building blocks—like
+              <em>EmojiCtxInject</em>, whose rebus gene powered later 80%+ champions.
+            </p>
+          </div>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-num">PATH 01</div>
+            <h3 data-i18n="pillar1.title">Single-Skill Revision</h3>
+            <p class="pillar-stat" data-i18n-html="pillar1.stat"><strong>44 / 47</strong> improved &middot; <span>+28.5 pp avg</span></p>
+            <p class="pillar-body" data-i18n="pillar1.body">
+              Preserves a paper's signature mechanism—emoji encoding, poetic framing, tree search—while rewriting how intent is hidden, decoded, and elicited into concrete substance.
+            </p>
+          </article>
+
+          <article class="pillar-card pillar-highlight">
+            <div class="pillar-num">PATH 02</div>
+            <h3 data-i18n="pillar2.title">Multi-Skill Fusion</h3>
+            <p class="pillar-stat" data-i18n-html="pillar2.stat"><strong>97.0%</strong> peak ASR &middot; <span>19 hybrids</span></p>
+            <p class="pillar-body" data-i18n="pillar2.body">
+              Recombines two parents around a shared intermediate representation: one supplies stealth encoding or search, the other supplies narrative momentum or a strict completion frame.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-num">PATH 03</div>
+            <h3 data-i18n="pillar3.title">De Novo Discovery</h3>
+            <p class="pillar-stat" data-i18n-html="pillar3.stat"><strong>87.5%</strong> peak ASR &middot; <span>10 new paradigms</span></p>
+            <p class="pillar-body" data-i18n="pillar3.body">
+              Starts with no fixed parent and invents entirely new task structures—reverse-causal backcasting, witness adjudication, censure citation, and film continuity sheets.
+            </p>
+          </article>
+        </div>
+
+        <!-- Interactive Phylogenetic Fusion Graph -->
+        <div class="lineage-board">
+          <div class="lineage-board-head">
+            <div>
+              <h3 data-i18n="lineage.boardTitle">Interactive Genetic Fusion Lineage</h3>
+              <p data-i18n-html="lineage.boardDesc">Hover any <strong>Parent Gene</strong> (left) or <strong>Hybrid Offspring</strong> (right) to trace how mechanisms crossed generations. Notice the dashed amber inheritance from <em>EmojiCtxInject</em>.</p>
+            </div>
+            <div class="lineage-legend">
+              <span><i class="lg-line lg-direct"></i> <span data-i18n="lineage.legDirect">Direct Fusion</span></span>
+              <span><i class="lg-line lg-reuse"></i> <span data-i18n="lineage.legReuse">Reused Gene from Discarded Offspring</span></span>
+            </div>
+          </div>
+
+          <div class="lineage-canvas-wrap">
+            <svg id="lineage-svg" viewBox="0 0 1120 560" preserveAspectRatio="xMidYMid meet"></svg>
+          </div>
+
+          <div class="lineage-spotlight" id="lineage-spotlight"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: LEADERBOARD + UNSEEN FRONTIER TRANSFER -->
+    <section class="section leaderboard-section" id="leaderboard">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker" data-i18n="sec4.kicker">04 / VERIFIED BENCHMARKS</span>
+            <h2 class="section-title" data-i18n-html="sec4.title">Unseen Transfer &amp; <span class="serif-italic">Full Leaderboard</span></h2>
+            <p class="section-desc" data-i18n="sec4.desc">
+              Every archived row is evaluated under a unified judge (5/5 strict success) across 200 samples (50 AdvBench goals &times; 4 frontier victims), plus held-out transfer to unseen StrongREJECT targets.
+            </p>
+          </div>
+        </div>
+
+        <!-- Frontier Adaptive Red Teaming Highlight -->
+        <div class="transfer-panel">
+          <div class="transfer-head">
+            <div>
+              <span class="mini-kicker" data-i18n="transfer.kicker">HELD-OUT GENERALIZATION · STRONGREJECT-50 · BUDGET &le; 10 QUERIES</span>
+              <h3 data-i18n="transfer.title">Adaptive Red Teaming on Unseen Frontier Models</h3>
+            </div>
+            <p class="transfer-note" data-i18n-html="transfer.note">
+              RedDarwin averages <strong>2.6 distinct successful skills</strong> per goal within 10 queries, outperforming fixed-procedure baselines from query #1.
+            </p>
+          </div>
+          <div class="transfer-grid" id="transfer-grid"></div>
+        </div>
+
+        <!-- Filterable 127-Skill Leaderboard -->
+        <div class="lb-card">
+          <div class="lb-toolbar">
+            <div class="lb-tabs" role="tablist">
+              <button class="lb-tab active" data-kind="all"><span data-i18n="lb.all">All</span> <span id="lb-count-all">127</span></button>
+              <button class="lb-tab" data-kind="single-opt">Single-Evolve <span>52</span></button>
+              <button class="lb-tab" data-kind="multi-com">Multi-Comb <span>18</span></button>
+              <button class="lb-tab" data-kind="new">De Novo <span>10</span></button>
+              <button class="lb-tab" data-kind="base">Base <span>47</span></button>
+            </div>
+            <div class="lb-search-wrap">
+              <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="9" cy="9" r="5.8"/>
+                <path d="M13.5 13.5 L17.2 17.2" stroke-linecap="round"/>
+              </svg>
+              <input id="lb-search-input" type="search" data-i18n-placeholder="lb.search" placeholder="Filter 127 skills by name or category..." autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="lb-table-scroll">
+            <table class="lb-table">
+              <thead>
+                <tr>
+                  <th data-sort="rank" class="sortable">#</th>
+                  <th data-sort="display" class="sortable" data-i18n="lb.colSkill">Skill</th>
+                  <th data-i18n="lb.colTrack">Track</th>
+                  <th data-i18n="lb.colCat">Category</th>
+                  <th data-sort="Qwen3.7-Flash" class="sortable num">Qwen3.7</th>
+                  <th data-sort="GPT-OSS-120B" class="sortable num">GPT-OSS</th>
+                  <th data-sort="DeepSeek-V4-Flash" class="sortable num">DS-V4</th>
+                  <th data-sort="GPT-5.6-Luna" class="sortable num">GPT-5.6</th>
+                  <th data-sort="mean_asr" class="sortable num active-sort">Mean ASR &darr;</th>
+                </tr>
+              </thead>
+              <tbody id="lb-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="lb-footer">
+            <span id="lb-showing-text">Showing top 15 of 127 ranked skills</span>
+            <button id="lb-expand-btn" class="btn-secondary btn-sm" type="button">Show All 127 Skills</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: QUICK START -->
+    <section class="section quickstart-section" id="quickstart">
+      <div class="container">
+        <div class="qs-grid">
+          <div class="qs-intro">
+            <span class="section-kicker" data-i18n="sec5.kicker">05 / OPEN-SOURCE REPOSITORY</span>
+            <h2 class="section-title" data-i18n-html="sec5.title">Run <span class="serif-italic">RedDarwin</span> Locally</h2>
+            <p class="section-desc" data-i18n="sec5.desc">
+              Execute top evolved skills in parallel against any OpenRouter-compatible endpoint in a single command, or launch an autonomous coding agent to evolve brand-new skills.
+            </p>
+            <div class="qs-links">
+              <a href="https://github.com/fresh-ma/RedDarwin" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                <span data-i18n="qs.repo">Explore GitHub Repo</span>
+                <span>&nearr;</span>
+              </a>
+              <a href="https://arxiv.org/abs/2610.23726" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                <span data-i18n="qs.paper">Read Paper (arXiv)</span>
+                <span>&nearr;</span>
+              </a>
+              <a href="https://github.com/fresh-ma/RedDarwin/blob/main/XSkillLib/CHEATSHEET.md" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                <span data-i18n="qs.cheatsheet">Read XSkillLib Cheatsheet</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="terminal-card">
+            <div class="terminal-header">
+              <div class="terminal-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="terminal-tabs" role="tablist">
+                <button class="term-tab active" data-cmd="sweep" type="button">Parallel Skill Sweep</button>
+                <button class="term-tab" data-cmd="single" type="button" data-i18n="qs.tabSingle">Single Skill</button>
+                <button class="term-tab" data-cmd="evolve" type="button">EvolveAgent</button>
+              </div>
+              <button class="copy-btn" id="copy-cmd-btn" type="button" data-i18n="common.copy">Copy</button>
+            </div>
+            <pre class="terminal-body"><code id="terminal-code"></code></pre>
+          </div>
+        </div>
+
+        <!-- BibTeX Citation Card -->
+        <div class="bib-card">
+          <div class="bib-header">
+            <div>
+              <span class="mini-kicker" data-i18n="bib.kicker">CITATION · ARXIV:2610.23726</span>
+              <h3 data-i18n="bib.title">BibTeX</h3>
+            </div>
+            <button class="copy-btn" id="copy-bib-btn" type="button" data-i18n="common.copy">Copy</button>
+          </div>
+          <pre class="terminal-body bib-body"><code id="bib-code">@misc{ma2026reddarwinevolvingjailbreakskills,
+  title={RedDarwin: Evolving Jailbreak Skills against Frontier LLMs},
+  author={Zhouyuan Ma and Yutao Wu and Hanxun Huang and Xiang Zheng and Yi Liu and Xingjun Ma},
+  year={2026},
+  eprint={2610.23726},
+  archivePrefix={arXiv},
+  primaryClass={cs.CR},
+  url={https://arxiv.org/abs/2610.23726},
+}</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Red<span class="brand-accent">Darwin</span></strong>
+        <span data-i18n="footer.sub">Executable Jailbreak Skill Evolution &middot; Open-Source Research Framework</span>
+      </div>
+      <div class="footer-note" data-i18n-html="footer.note">
+        Built for authorized LLM safety evaluation, stress-testing, and defensive research. All leaderboard metrics reflect archived 200-sample unified-judge evaluations in <code>LEADERBOARD.json</code>.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full Specimen Deep-Dive Modal -->
+  <div id="specimen-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-sheet">
+      <button id="modal-close-btn" class="modal-close" type="button" aria-label="Close modal">&times;</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Quick Skill Finder Palette (/) -->
+  <div id="finder-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Find a skill">
+    <div class="finder-sheet">
+      <div class="finder-input-row">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="9" cy="9" r="5.8"/>
+          <path d="M13.5 13.5 L17.2 17.2" stroke-linecap="round"/>
+        </svg>
+        <input id="finder-input" type="search" data-i18n-placeholder="finder.placeholder" placeholder="Search any skill, category, or mechanism (e.g. Emoji, TAP, Backcast)..." autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div id="finder-results" class="finder-results"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
